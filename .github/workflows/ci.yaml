@@ -26,8 +26,9 @@ jobs:
       # whose latest release (v1.4.1) still bundles a Node.js-20 actions/cache
       # and triggers the runner deprecation warning. `go run` uses the Go
       # toolchain already set up above — no third-party action, no Node dep.
+      # Staticcheck v0.8 requires Go 1.26. Keep v0.7 while CI uses Go 1.25.
       - name: Static check
-        run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.7.0 ./...
 
   test:
     name: Test
