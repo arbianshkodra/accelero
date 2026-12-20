@@ -14,7 +14,7 @@ set up, the conventions the project follows, and how to get a change merged.
 
 ## Prerequisites
 
-- **Go** 1.25 or newer (`go version`).
+- **Go** 1.26 or newer (`go version`).
 - **Docker** with a reachable daemon — the test suite and manual runs talk to it.
 - Optionally **mkdocs** if you're editing the docs site.
 
@@ -59,12 +59,12 @@ Run the same checks CI runs, from the repository root:
 ```bash
 go build ./...
 go vet ./...
-staticcheck ./...   # CI uses dominikh/staticcheck-action
+staticcheck ./...   # CI runs staticcheck@v0.8.2 via go run
 go test ./...
 ```
 
 CI runs lint (staticcheck) and the test suite on Linux, macOS, and Windows
-against Go 1.25.x. All must pass before a PR can merge.
+against Go 1.26.x. All must pass before a PR can merge.
 
 ## Commit and PR conventions
 
