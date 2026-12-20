@@ -46,4 +46,4 @@ jobs:
             dist/*.zip
             dist/checksums.txt
           generate_release_notes: true
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
